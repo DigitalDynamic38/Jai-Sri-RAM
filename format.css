@@ -1,0 +1,216 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background:linear-gradient(180deg, #5c3a00 0%, #f9f6e8 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow-x: hidden;
+}
+.wishes{
+  background:linear-gradient(180deg,#f4d299 0%, #9c670b 100%);
+  color:transparent;
+  -webkit-background-clip: text;
+  font-size: 42px;
+  border-bottom: #fad42c; 
+  padding: 30px;
+  margin-top: -50px;  
+  font-weight:bold;
+}
+.main-container {
+  width: 680px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(242, 248, 208, 0.863);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(216, 215, 215, 0.119), inset 0 0 10px rgba(255,255,255,0.05);
+  border: 1px solid rgba(54, 54, 54, 0.117);
+}
+
+.video-box {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgb(235, 233, 233);
+}
+
+.video-box video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: circle(0% at 50% 50%);
+  opacity: 0;
+  transform: scale(1);
+  pointer-events: none;
+  z-index: 1;
+  transition: clip-path 2s ease-in-out, opacity 1s ease-in-out, transform 1.2s ease-in-out;
+}
+
+.video-box video.active {
+  clip-path: circle(150% at 50% 50%);
+  opacity: 1;
+  transform: scale(1.05);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.buttons-container {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.buttons-container button {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: none;
+  margin: 8px;
+  background: #895804;
+  cursor: pointer;
+  transition: transform 0.5s ease, box-shadow 0.5s ease, background 0.5s ease;
+}
+
+.buttons-container button.active {
+  background: #5c3a00;
+  box-shadow: 0 0 8px #ac771a, 0 0 10px #d19731,0 0 15px #c58a26;
+  transform: scale(1.3);
+}
+.buttons-container button:hover {
+  background: #5c3a00;
+  box-shadow: 0 0 8px #ac771a, 0 0 10px #5c3a00;
+}
+#herosection, .msgcontainer {
+  position: relative;
+}
+.insight{
+    background-color: #f9f6e8;
+    display: block;
+    font-size: large;
+    color: #5c3a00;
+    border:2px solid #5c3a00;
+    border-radius: 10px;
+    font-weight: bold;
+    z-index: 1000;
+    transform-origin: left center;
+    transition: all 0.8s ease-in-out;
+}
+#openInsight {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding:10px;
+}
+#closeInsight{
+position: fixed;
+top: 20px;
+left: 20px;
+padding: 8px;
+}
+.insight:hover{
+  background-color:#5c3a00;
+  color:#f9f6e8;
+}
+.insight.active{
+  background-color:#5c3a00;
+  color:#f9f6e8;
+}
+.moral-section {
+  display: none;
+  margin-top: 30px;
+  padding: 40px;
+  max-width: 500px;
+}
+.moral-card {
+  background: #f9f6e8;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 2px solid #5c3a00;
+  border-radius: 12px;
+  border-bottom: 2px solid #90600e;
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.moral-section.active .moral-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+
+  /* stagger animation */
+  transition-delay: calc(var(--i) * 0.2s);
+}
+@media only screen and (max-width: 480px) {
+  #moral{
+  position:relative;
+  top: 40px;
+  left: 0px;
+  width: 90%;
+  height: 100vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #5c3a00 0%, #f9f6e8 100%);
+  z-index: 999;
+  }
+  #moral::-webkit-scrollbar{
+    width:5px;
+  }
+  ::-webkit-scrollbar-thumb{
+    border-radius: 50px;
+    background:linear-gradient(to bottom,transparent,#503301,transparent);
+  }
+  #herosection{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .main-container {
+      width: 95%;
+      padding: 4px;
+  }
+  .video-box {
+      height: 200px;
+  }
+  .wishes {
+      font-weight: bold;
+      font-size: 34px;
+      padding: 15px;
+      margin-top: -10px;
+      color:#5c3a00;
+      text-shadow: 0 3px 3px #563804,0 0 7px #dbb26b;
+  }
+
+  .buttons-container button {
+      width: 8px;
+      height: 12px;
+      margin: 4px;
+  }
+  #closeInsight{
+    color:#f4d299;
+    background-color: #503301;
+  }
+  .moral-section {
+      padding: 15px;
+  }
+
+  .moral-card {
+      padding: 8px;
+      font-size: 16px;
+      font-style: oblique;
+      font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  }
+
+  #openInsight, #closeInsight {
+      padding: 6px 10px;
+      font-size: 13px;
+  }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="theme-color" content="#5c3a00">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> Jai Sri Ram</title>
+        <link rel="stylesheet" href="format.css">
+        <!-- <script src="dynamic.js"></script> -->
+    </head>
+    <body>
+        <section id="herosection">
+            <header>
+                <div class="wishes">HAPPY SRI RAMA NAVAMI</div>
+            </header>
+            <div class="main-container">
+                <div class="video-box">
+                    <video src="scene1.mp4" class="active" muted loop controls></video>
+                    <video src="scene2.mp4" muted loop controls></video>
+                    <video src="scene3.mp4" muted loop controls></video>
+                    <video src="scene4.mp4" muted loop controls></video>
+                    <video src="scene5.mp4" muted loop controls></video> 
+                </div>
+                <div class="buttons-container">
+                    <button class="active" onclick="play(1)"></button>
+                    <button onclick="play(2)"></button>
+                    <button onclick="play(3)"></button>
+                    <button onclick="play(4)"></button>
+                    <button onclick="play(5)"></button>
+                </div>
+            </div>
+            <button class="insight" id="openInsight" onclick="toggleSections()">Insight&#10084;</button>
+        </section>
+        <script>
+            const videos = document.querySelectorAll('.video-box video');
+            const buttons = document.querySelectorAll('.buttons-container button');
+            let currentIndex = 0;
+            function play(num) { 
+                currentIndex = num - 1;
+                videos.forEach((video, index) => {
+                    video.pause();
+                    video.currentTime = 0;
+                    video.classList.remove("active");
+                    buttons[index].classList.remove("active");
+                });
+                videos[currentIndex].classList.add("active");
+                videos[currentIndex].play().catch(e => console.log(e));
+                buttons[currentIndex].classList.add("active");
+            }
+            window.onload = () => {
+                play(1);
+            };
+        </script>
+       <section id="moral" class="moral-section">
+        <div class="moral-card">
+            <h3>Obedience to parents..</h3>
+            <p>We should respect and obey out parents even in our difficult times.</p>
+        </div>
+        <div class="moral-card">
+            <h3>Respect for Dharma..</h3>
+            <p>We must always follow the path of truth and righteousness.</p>
+        </div>
+        <div class="moral-card">
+            <h3>Truthfulness and Integrity..</h3>
+            <p>We should always specak truth and keep our promises.</p>
+        </div>
+        <div class="moral-card">
+            <h3>Ideal Leadership..</h3>
+            <p>A good leader always works for welfare of the people.</p>
+        </div>
+        <div class="moral-card">
+            <h3>Loyality..</h3>
+            <p>We should remain loyal..</p>
+        </div>
+        <div class="moral-card">
+            <h3>Patience..</h3>
+            <p>We must stay calm and patient during hardships.</p>
+        </div>
+        <div class="moral-card">
+            <h3>Courage and Bravery..</h3>
+            <p>We should face challenges with confidence.</p>
+        </div>
+        <div class="moral-card">
+            <h3>Forgivess and Humility..</h3>
+            <p>We should forgive others and stay humble.</p>
+        </div>
+        <div class="moral-card">
+            <h3>Standing Against Evil..</h3>
+            <p>We must stand firmly against injustice and evil.</p>
+        </div>
+        <div class="moral-card">
+            <h3>Self-Discipline and Simplicity</h3>
+            <p>We should lead a simple and disciplined life.</p>
+        </div>
+        <button class="insight" id="closeInsight" onclick="toggleSections()">← Back</button>
+    </section>
+    <script>
+        const h = document.getElementById("herosection");
+        const i = document.getElementById("moral");
+        const cards = document.querySelectorAll(".moral-card");
+        cards.forEach((card, index) => {
+            card.style.setProperty('--i', index + 1);
+        });
+    
+        function toggleSections() {
+            if (h.style.display !== "none") {
+                h.style.display = "none";
+                i.style.display = "block";
+    
+                setTimeout(() => i.classList.add("active"), 50);
+    
+            } else {
+                h.style.display = "block";
+                i.style.display = "none";
+                i.classList.remove("active");
+            }
+        }
+    </script>
+    </body>
+</html>
